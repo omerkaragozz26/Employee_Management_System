@@ -1,0 +1,1189 @@
+<Window x:Class="EMP_HRMS.Views.AdminDashboardView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="EMP HRMS – Admin Dashboard"
+        Height="780" Width="1280"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        MinHeight="600" MinWidth="900">
+
+    <!-- ═══════════════════════════════════════════════════════
+         ADMIN DASHBOARD – Glassmorphism MVVM Layout
+    ═══════════════════════════════════════════════════════════ -->
+
+    <Border CornerRadius="16" Margin="8">
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#0F0F1A" Offset="0"/>
+                <GradientStop Color="#16213E" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.Background>
+        <Border.Effect>
+            <DropShadowEffect Color="#000000" BlurRadius="50" ShadowDepth="0" Opacity="0.6"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <!-- Sol Sidebar -->
+                <ColumnDefinition Width="220"/>
+                <!-- Ana İçerik -->
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ══════════════════════════════════════════════
+                 SOL SİDEBAR
+            ══════════════════════════════════════════════════ -->
+            <Border Grid.Column="0" CornerRadius="16,0,0,16">
+                <Border.Background>
+                    <SolidColorBrush Color="#0A0A14" Opacity="0.8"/>
+                </Border.Background>
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>   <!-- Logo -->
+                        <RowDefinition Height="Auto"/>   <!-- Nav Menü -->
+                        <RowDefinition Height="*"/>      <!-- Boşluk -->
+                        <RowDefinition Height="Auto"/>   <!-- Kullanıcı -->
+                    </Grid.RowDefinitions>
+
+                    <!-- Logo -->
+                    <StackPanel Grid.Row="0" Margin="20,24,20,32">
+                        <Border Width="52" Height="52" CornerRadius="14" HorizontalAlignment="Left" Margin="0,0,0,12">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#6C63FF" Offset="0"/>
+                                    <GradientStop Color="#00D4AA" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <TextBlock Text="⚡" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="EMP HRMS" FontWeight="Bold" FontSize="16" Foreground="#F0F0FF"/>
+                        <TextBlock Text="Admin Paneli" FontSize="11" Foreground="#6C63FF"/>
+                    </StackPanel>
+
+                    <!-- Nav Menü Öğeleri -->
+                    <StackPanel Grid.Row="1" Margin="12,0">
+                        <StackPanel.Resources>
+                            <!-- RadioButton tabanlı Navigasyon Öğesi Stili -->
+                            <Style TargetType="RadioButton" x:Key="NavMenuButton">
+                                <Setter Property="Margin" Value="0,2"/>
+                                <Setter Property="Cursor" Value="Hand"/>
+                                <Setter Property="GroupName" Value="NavMenu"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="RadioButton">
+                                            <Border x:Name="border" CornerRadius="10" Padding="12,10" Background="Transparent" Opacity="0.6">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{TemplateBinding Tag}" FontSize="16" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                                    <TextBlock x:Name="txt" Text="{TemplateBinding Content}" Foreground="#8888AA" FontSize="13" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsChecked" Value="True">
+                                                    <Setter TargetName="border" Property="Opacity" Value="1"/>
+                                                    <Setter TargetName="border" Property="Background">
+                                                        <Setter.Value>
+                                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                                <GradientStop Color="#6C63FF" Offset="0"/>
+                                                                <GradientStop Color="#5a52d5" Offset="1"/>
+                                                            </LinearGradientBrush>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                    <Setter TargetName="txt" Property="Foreground" Value="White"/>
+                                                    <Setter TargetName="txt" Property="FontWeight" Value="SemiBold"/>
+                                                </Trigger>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="border" Property="Opacity" Value="0.8"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </StackPanel.Resources>
+
+                        <RadioButton Style="{StaticResource NavMenuButton}" Content="Personel" Tag="👥" IsChecked="True" 
+                                     Command="{Binding SwitchViewCommand}" CommandParameter="Personel"/>
+                        <RadioButton Style="{StaticResource NavMenuButton}" Content="Personel Ekle" Tag="➕" 
+                                     Command="{Binding SwitchViewCommand}" CommandParameter="PersonelEkle"/>
+                        <RadioButton Style="{StaticResource NavMenuButton}" Content="Departmanlar" Tag="🏢" 
+                                     Command="{Binding SwitchViewCommand}" CommandParameter="Departmanlar"/>
+                        <RadioButton Style="{StaticResource NavMenuButton}" Content="Bordro" Tag="💰" 
+                                     Command="{Binding SwitchViewCommand}" CommandParameter="Bordro"/>
+                        <RadioButton Style="{StaticResource NavMenuButton}" Content="İzin Yönetimi" Tag="📅" 
+                                     Command="{Binding SwitchViewCommand}" CommandParameter="İzin Yönetimi"/>
+                        <RadioButton Style="{StaticResource NavMenuButton}" Content="Raporlar" Tag="📊" 
+                                     Command="{Binding SwitchViewCommand}" CommandParameter="Raporlar"/>
+                    </StackPanel>
+
+                    <!-- Kullanıcı Bilgisi + Çıkış -->
+                    <Border Grid.Row="3" Margin="12,0,12,20" CornerRadius="12" Padding="12,10">
+                        <Border.Background>
+                            <SolidColorBrush Color="#FFFFFF" Opacity="0.04"/>
+                        </Border.Background>
+                        <Grid>
+                            <StackPanel>
+                                <TextBlock Text="Oturum Açık" FontSize="10" Foreground="#8888AA"/>
+                                <TextBlock Text="{Binding CurrentUserName}" FontSize="13"
+                                           FontWeight="SemiBold" Foreground="#F0F0FF"/>
+                                <TextBlock Text="Administrator" FontSize="10" Foreground="#6C63FF"/>
+                            </StackPanel>
+                            <Button HorizontalAlignment="Right" VerticalAlignment="Center"
+                                    Command="{Binding LogoutCommand}"
+                                    Content="⏻" FontSize="16" Foreground="#FF5E7D"
+                                    Background="Transparent" BorderThickness="0" Cursor="Hand"
+                                    ToolTip="Çıkış Yap"/>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- ══════════════════════════════════════════════
+                 SAĞ ANA İÇERİK
+            ══════════════════════════════════════════════════ -->
+            <Grid Grid.Column="1" Margin="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/> <!-- Başlık çubuğu -->
+                    <RowDefinition Height="*"/>    <!-- Scrollable content -->
+                </Grid.RowDefinitions>
+
+                <!-- ── BAŞLIK ÇUBUĞU ──────────────────────── -->
+                <Border Grid.Row="0" Padding="28,16,16,16"
+                        MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Cursor="SizeAll">
+                    <Grid>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock>
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource PageTitle}">
+                                        <Setter Property="Text" Value="Personel Yönetimi"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding CurrentView}" Value="Departmanlar">
+                                                <Setter Property="Text" Value="Departman Yönetimi"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding CurrentView}" Value="Bordro">
+                                                <Setter Property="Text" Value="Bordro Yönetimi"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding CurrentView}" Value="İzin Yönetimi">
+                                                <Setter Property="Text" Value="İzin Yönetimi"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding CurrentView}" Value="Raporlar">
+                                                <Setter Property="Text" Value="Raporlar"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <TextBlock FontSize="12" Foreground="#8888AA">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Text" Value="Tüm çalışanları görüntüleyin ve yönetin"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding CurrentView}" Value="Departmanlar">
+                                                <Setter Property="Text" Value="Departmanları yönetin, ekleyin veya silin"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+                        <!-- Pencere kontrolleri -->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                            <Button Content="─" Width="32" Height="28" Margin="0,0,4,0"
+                                    Click="MinimizeButton_Click" FontSize="12"
+                                    Background="Transparent" BorderThickness="0"
+                                    Foreground="#8888AA" Cursor="Hand"/>
+                            <Button Content="□" Width="32" Height="28" Margin="0,0,4,0"
+                                    Click="MaximizeButton_Click" FontSize="12"
+                                    Background="Transparent" BorderThickness="0"
+                                    Foreground="#8888AA" Cursor="Hand"/>
+                            <Button Content="✕" Width="32" Height="28"
+                                    Click="CloseButton_Click" FontSize="12"
+                                    Background="Transparent" BorderThickness="0"
+                                    Foreground="#8888AA" Cursor="Hand">
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Setter Property="BorderThickness" Value="0"/>
+                                        <Setter Property="Foreground" Value="#8888AA"/>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Foreground" Value="#FF5E7D"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- ── SCROLL EDİLEBİLİR İÇERİK ────────────── -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                    <ScrollViewer.Style>
+                        <Style TargetType="ScrollViewer">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding CurrentView}" Value="Personel">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ScrollViewer.Style>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/> <!-- İstatistik kartları -->
+                            <RowDefinition Height="Auto"/> <!-- Araç çubuğu -->
+                            <RowDefinition Height="Auto"/> <!-- DataGrid -->
+                            <RowDefinition Height="Auto"/> <!-- Yeni Personel Formu -->
+                            <RowDefinition Height="Auto"/> <!-- Durum çubuğu -->
+                        </Grid.RowDefinitions>
+
+                        <!-- ── İSTATİSTİK KARTLARI ─────────────────── -->
+                        <UniformGrid Grid.Row="0" Columns="3" Margin="24,4,24,16">
+
+                    <!-- Kart 1: Toplam Personel -->
+                    <Border Style="{StaticResource StatCard}" Margin="0,0,8,0">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                <Border Width="36" Height="36" CornerRadius="10">
+                                    <Border.Background>
+                                        <SolidColorBrush Color="#6C63FF" Opacity="0.2"/>
+                                    </Border.Background>
+                                    <TextBlock Text="👥" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="Toplam Personel" Foreground="#8888AA" FontSize="12"
+                                           VerticalAlignment="Center" Margin="10,0,0,0"/>
+                            </StackPanel>
+                            <TextBlock Text="{Binding TotalEmployees}" Style="{StaticResource StatValue}"/>
+                            <TextBlock Text="Aktif çalışan" Style="{StaticResource StatLabel}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Kart 2: Departman Sayısı -->
+                    <Border Style="{StaticResource StatCard}" Margin="4,0,4,0">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                <Border Width="36" Height="36" CornerRadius="10">
+                                    <Border.Background>
+                                        <SolidColorBrush Color="#00D4AA" Opacity="0.2"/>
+                                    </Border.Background>
+                                    <TextBlock Text="🏢" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="Departmanlar" Foreground="#8888AA" FontSize="12"
+                                           VerticalAlignment="Center" Margin="10,0,0,0"/>
+                            </StackPanel>
+                            <TextBlock Text="{Binding TotalDepartments}" Style="{StaticResource StatValue}"/>
+                            <TextBlock Text="Aktif departman" Style="{StaticResource StatLabel}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Kart 3: Ortalama Maaş -->
+                    <Border Style="{StaticResource StatCard}" Margin="8,0,0,0">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                <Border Width="36" Height="36" CornerRadius="10">
+                                    <Border.Background>
+                                        <SolidColorBrush Color="#FF5E7D" Opacity="0.2"/>
+                                    </Border.Background>
+                                    <TextBlock Text="💰" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="Ort. Maaş" Foreground="#8888AA" FontSize="12"
+                                           VerticalAlignment="Center" Margin="10,0,0,0"/>
+                            </StackPanel>
+                            <TextBlock Text="{Binding AvgSalary, StringFormat={}{0:N0} ₺}"
+                                       Style="{StaticResource StatValue}" FontSize="22"/>
+                            <TextBlock Text="Aylık ortalama" Style="{StaticResource StatLabel}"/>
+                        </StackPanel>
+                    </Border>
+
+                </UniformGrid>
+
+                <!-- ── ARAÇ ÇUBUĞU (Arama + Sil + Yenile) ──── -->
+                <Border Grid.Row="1" Margin="24,0,24,12" CornerRadius="12" Padding="16,10">
+                    <Border.Background>
+                        <SolidColorBrush Color="#FFFFFF" Opacity="0.04"/>
+                    </Border.Background>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Arama Kutusu -->
+                        <Border Grid.Column="0" CornerRadius="8" Margin="0,0,12,0">
+                            <Border.Background>
+                                <SolidColorBrush Color="#FFFFFF" Opacity="0.05"/>
+                            </Border.Background>
+                            <Grid>
+                                <TextBlock Text="🔍" Margin="12,0,0,0"
+                                           VerticalAlignment="Center" Foreground="#8888AA"/>
+                                <TextBox Style="{StaticResource GlassTextBox}"
+                                         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                         Background="Transparent" BorderThickness="0"
+                                         Margin="32,0,0,0" Padding="8,10"
+                                         VerticalAlignment="Center"
+                                         Tag="Ad, departman veya pozisyona göre arayın..."/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Sil Butonu -->
+                        <Button Grid.Column="1" Style="{StaticResource DangerButton}"
+                                Command="{Binding DeleteEmployeeCommand}"
+                                Content="🗑 Seçiliyi Sil"
+                                Margin="0,0,8,0" Padding="14,8" FontSize="12"/>
+
+                        <!-- Yenile -->
+                        <Button Grid.Column="2" Style="{StaticResource PrimaryButton}"
+                                Command="{Binding RefreshCommand}"
+                                Content="↻ Yenile"
+                                Padding="14,8" FontSize="12"/>
+                    </Grid>
+                </Border>
+
+                <!-- ── PERSONEL LİSTESİ (DataGrid) ─────────── -->
+                <Border Grid.Row="2" Margin="24,0,24,0" CornerRadius="14"
+                        Style="{StaticResource GlassPanel}">
+                    <DataGrid ItemsSource="{Binding Employees}"
+                              SelectedItem="{Binding SelectedEmployee, Mode=TwoWay}"
+                              Margin="0" Padding="0">
+                        <!-- Sütunlar -->
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="#" Binding="{Binding EmpId}" Width="50"/>
+                            <DataGridTextColumn Header="Ad Soyad" Binding="{Binding FullName}" Width="160"/>
+                            <DataGridTextColumn Header="Departman" Binding="{Binding DepartmentName}" Width="180"/>
+                            <DataGridTextColumn Header="Pozisyon" Binding="{Binding PositionTitle}" Width="200"/>
+                            <DataGridTextColumn Header="Maaş (₺)" Binding="{Binding Salary, StringFormat={}{0:N0}}" Width="110"/>
+                            <DataGridTextColumn Header="Vardiya" Binding="{Binding ShiftName}" Width="100"/>
+                            <DataGridTextColumn Header="E-posta" Binding="{Binding Email}" Width="200"/>
+                            <DataGridTextColumn Header="İşe Giriş" Binding="{Binding HireDate, StringFormat={}{0:dd.MM.yyyy}}" Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+
+                <!-- ── YENİ PERSONEL FORMU ─────────────────── -->
+                <Border Grid.Row="3" Margin="24,16,24,16" CornerRadius="12" Padding="20">
+                    <Border.Background>
+                        <SolidColorBrush Color="#FFFFFF" Opacity="0.04"/>
+                    </Border.Background>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Form Başlığı -->
+                        <TextBlock Grid.Row="0" Text="+ Yeni Personel Ekle"
+                                   FontSize="13" FontWeight="SemiBold"
+                                   Foreground="{StaticResource AccentBrush}" Margin="0,0,0,10"/>
+
+                        <!-- Form Alanları -->
+                        <Grid Grid.Row="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                <TextBlock Text="AD" Style="{StaticResource SectionLabel}"/>
+                                <TextBox Style="{StaticResource GlassTextBox}" Height="38"
+                                         Text="{Binding NewFirstName, UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Margin="0,0,8,0">
+                                <TextBlock Text="SOYAD" Style="{StaticResource SectionLabel}"/>
+                                <TextBox Style="{StaticResource GlassTextBox}" Height="38"
+                                         Text="{Binding NewLastName, UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2" Margin="0,0,8,0">
+                                <TextBlock Text="E-POSTA" Style="{StaticResource SectionLabel}"/>
+                                <TextBox Style="{StaticResource GlassTextBox}" Height="38"
+                                         Text="{Binding NewEmail, UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="3" Margin="0,0,8,0">
+                                <TextBlock Text="MAAŞ (₺)" Style="{StaticResource SectionLabel}"/>
+                                <TextBox Style="{StaticResource GlassTextBox}" Height="38"
+                                         Text="{Binding NewSalary, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:N0}}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="4" Margin="0,0,8,0">
+                                <TextBlock Text="DEPARTMAN" Style="{StaticResource SectionLabel}"/>
+                                <ComboBox Style="{StaticResource GlassComboBox}" Height="38"
+                                          ItemsSource="{Binding Departments}"
+                                          DisplayMemberPath="Name"
+                                          SelectedValuePath="DepartmentId"
+                                          SelectedValue="{Binding NewDepartmentId}"/>
+                            </StackPanel>
+
+                            <Button Grid.Column="5" Style="{StaticResource PrimaryButton}"
+                                    Command="{Binding AddEmployeeCommand}"
+                                    Content="✓ Ekle"
+                                    VerticalAlignment="Bottom" Height="38"
+                                    Padding="18,0" FontSize="13"/>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!-- ── DURUM ÇUBUĞU ────────────────────────── -->
+                <Border Grid.Row="4" Margin="24,0,24,16" Padding="12,6" CornerRadius="8">
+                    <Border.Background>
+                        <SolidColorBrush Color="#FFFFFF" Opacity="0.03"/>
+                    </Border.Background>
+                    <Grid>
+                        <TextBlock Text="{Binding StatusMessage}"
+                                   Foreground="#8888AA" FontSize="11"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock HorizontalAlignment="Right" FontSize="11" Foreground="#4444AA">
+                            <Run Text="Proje_Veritabani"/>
+                            <Run Text=" • "/>
+                            <Run Text="SQL Server"/>
+                        </TextBlock>
+                    </Grid>
+                </Border>
+                    </Grid>
+                </ScrollViewer>
+
+                <!-- ── DEPARTMANLAR GÖRÜNÜMÜ ────────────── -->
+                <Grid Grid.Row="1">
+                    <Grid.Style>
+                        <Style TargetType="Grid">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding CurrentView}" Value="Departmanlar">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/> <!-- 0: İstatistik kartları -->
+                        <RowDefinition Height="Auto"/> <!-- 1: Araç Çubuğu -->
+                        <RowDefinition Height="*"/>    <!-- 2: DataGrid -->
+                        <RowDefinition Height="Auto"/> <!-- 3: Ekleme Formu -->
+                        <RowDefinition Height="Auto"/> <!-- 4: Durum çubuğu -->
+                    </Grid.RowDefinitions>
+
+                    <!-- ── İSTATİSTİK KARTLARI ───────────────── -->
+                    <UniformGrid Grid.Row="0" Columns="2" Margin="24,16,24,16">
+                        <Border Style="{StaticResource StatCard}" Margin="0,0,8,0">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                    <Border Width="36" Height="36" CornerRadius="10">
+                                        <Border.Background><SolidColorBrush Color="#6C63FF" Opacity="0.2"/></Border.Background>
+                                        <TextBlock Text="🏢" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Toplam Departman" Foreground="#8888AA" FontSize="12" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                </StackPanel>
+                                <TextBlock Text="{Binding TotalDepartments}" Style="{StaticResource StatValue}" FontSize="28"/>
+                                <TextBlock Text="Aktif departman birimi" Style="{StaticResource StatLabel}"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource StatCard}" Margin="8,0,0,0">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                    <Border Width="36" Height="36" CornerRadius="10">
+                                        <Border.Background><SolidColorBrush Color="#00D4AA" Opacity="0.2"/></Border.Background>
+                                        <TextBlock Text="👥" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Toplam Personel" Foreground="#8888AA" FontSize="12" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                </StackPanel>
+                                <TextBlock Text="{Binding TotalEmployees}" Style="{StaticResource StatValue}" FontSize="28"/>
+                                <TextBlock Text="Sistemdeki toplam çalışan" Style="{StaticResource StatLabel}"/>
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+
+                    <!-- ── ARAÇ ÇUBUĞU ──────────────────────── -->
+                    <Border Grid.Row="1" Margin="24,0,24,12" CornerRadius="12" Padding="16,10">
+                        <Border.Background><SolidColorBrush Color="#FFFFFF" Opacity="0.04"/></Border.Background>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="🏢" FontSize="18" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                <TextBlock Text="Departman Listesi" Foreground="#FFFFFF" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            
+                            <Button Grid.Column="1" Style="{StaticResource DangerButton}"
+                                    Command="{Binding DeleteDepartmentCommand}"
+                                    Content="🗑 Seçili Departmanı Sil"
+                                    Margin="0,0,8,0" Padding="16,8" FontSize="12"/>
+                                    
+                            <Button Grid.Column="2" Style="{StaticResource PrimaryButton}"
+                                    Command="{Binding RefreshCommand}"
+                                    Content="↻ Yenile"
+                                    Padding="16,8" FontSize="12"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- ── DEPARTMAN DATAGRİD ─────────────────── -->
+                    <Border Grid.Row="2" Margin="24,0,24,0" CornerRadius="14" Style="{StaticResource GlassPanel}">
+                        <DataGrid ItemsSource="{Binding Departments}"
+                                  SelectedItem="{Binding SelectedDepartment, Mode=TwoWay}"
+                                  IsReadOnly="True"
+                                  Margin="0"
+                                  MaxHeight="500">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding DepartmentId}" Width="80"/>
+                                <DataGridTextColumn Header="DEPARTMAN ADI" Binding="{Binding Name}" Width="*">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="FontWeight" Value="SemiBold"/>
+                                            <Setter Property="VerticalAlignment" Value="Center"/>
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="LOKASYON" Binding="{Binding Location}" Width="250"/>
+                                <DataGridTextColumn Header="YÖNETİCİ" Binding="{Binding ManagerId}" Width="120"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Border>
+
+                    <!-- ── YENİ DEPARTMAN FORMU ────────────── -->
+                    <Border Grid.Row="3" Margin="24,16,24,16" CornerRadius="16" Padding="24,20" Style="{StaticResource GlassPanel}">
+                        <StackPanel>
+                            <TextBlock Text="➕ Yeni Departman Tanımla"
+                                       FontSize="15" FontWeight="Bold"
+                                       Foreground="{StaticResource AccentBrush}" Margin="0,0,0,16"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                    <TextBlock Text="DEPARTMAN ADI" Style="{StaticResource SectionLabel}" Margin="0,0,0,8"/>
+                                    <TextBox Style="{StaticResource GlassTextBox}" Height="42"
+                                             Tag="Örn: Yazılım Geliştirme"
+                                             Text="{Binding NewDepartmentName, UpdateSourceTrigger=PropertyChanged}"/>
+                                </StackPanel>
+                                
+                                <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                                    <TextBlock Text="LOKASYON" Style="{StaticResource SectionLabel}" Margin="0,0,0,8"/>
+                                    <TextBox Style="{StaticResource GlassTextBox}" Height="42"
+                                             Tag="Örn: A Blok, Kat 3"
+                                             Text="{Binding NewDepartmentLocation, UpdateSourceTrigger=PropertyChanged}"/>
+                                </StackPanel>
+                                
+                                <Button Grid.Column="2" Style="{StaticResource PrimaryButton}"
+                                        Command="{Binding AddDepartmentCommand}"
+                                        Content="🚀 Departmanı Oluştur" VerticalAlignment="Bottom"
+                                        Height="42" Padding="24,0" FontSize="13" FontWeight="SemiBold"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ── DURUM ÇUBUĞU ───────────────────── -->
+                    <Border Grid.Row="4" Margin="24,0,24,16" Padding="16,8" CornerRadius="10">
+                        <Border.Background><SolidColorBrush Color="#FFFFFF" Opacity="0.03"/></Border.Background>
+                        <Grid>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="●" Foreground="{StaticResource AccentBrush}" FontSize="10" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBlock Text="{Binding StatusMessage}" Foreground="#8888AA" FontSize="12" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBlock HorizontalAlignment="Right" FontSize="11" Foreground="#4444AA" VerticalAlignment="Center">
+                                <Run Text="DB: Proje_Veritabani"/><Run Text=" | "/><Run Text="Server: Localhost"/>
+                            </TextBlock>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+
+                <!-- ── BORDRO GÖRÜNÜMİ ─────────────────────────────── -->
+                <Grid Grid.Row="1">
+                    <Grid.Style>
+                        <Style TargetType="Grid">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding CurrentView}" Value="Bordro">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- İstatistik Kartları -->
+                    <UniformGrid Grid.Row="0" Columns="3" Margin="24,16,24,16">
+                        <Border Style="{StaticResource StatCard}" Margin="0,0,8,0">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                    <Border Width="36" Height="36" CornerRadius="10">
+                                        <Border.Background><SolidColorBrush Color="#6C63FF" Opacity="0.2"/></Border.Background>
+                                        <TextBlock Text="💰" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Toplam Bordro" Foreground="#8888AA" FontSize="12" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                </StackPanel>
+                                <TextBlock Text="{Binding TotalPayroll, StringFormat={}{0:N0} ₺}" Style="{StaticResource StatValue}" FontSize="22"/>
+                                <TextBlock Text="Net ödeme toplamı" Style="{StaticResource StatLabel}"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource StatCard}" Margin="4,0,4,0">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                    <Border Width="36" Height="36" CornerRadius="10">
+                                        <Border.Background><SolidColorBrush Color="#00D4AA" Opacity="0.2"/></Border.Background>
+                                        <TextBlock Text="🎁" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Toplam Prim" Foreground="#8888AA" FontSize="12" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                </StackPanel>
+                                <TextBlock Text="{Binding TotalBonus, StringFormat={}{0:N0} ₺}" Style="{StaticResource StatValue}" FontSize="22"/>
+                                <TextBlock Text="Dağıtılan prim" Style="{StaticResource StatLabel}"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource StatCard}" Margin="8,0,0,0">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                    <Border Width="36" Height="36" CornerRadius="10">
+                                        <Border.Background><SolidColorBrush Color="#FF5E7D" Opacity="0.2"/></Border.Background>
+                                        <TextBlock Text="👥" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Personel Sayısı" Foreground="#8888AA" FontSize="12" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                </StackPanel>
+                                <TextBlock Text="{Binding TotalEmployees}" Style="{StaticResource StatValue}" FontSize="22"/>
+                                <TextBlock Text="Bordrolı çalışan" Style="{StaticResource StatLabel}"/>
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+
+                    <!-- Araç Çubuğu -->
+                    <Border Grid.Row="1" Margin="24,0,24,12" CornerRadius="12" Padding="16,10">
+                        <Border.Background><SolidColorBrush Color="#FFFFFF" Opacity="0.04"/></Border.Background>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Bordro Kayıtları" Foreground="#FFFFFF" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            <Button Grid.Column="1" Style="{StaticResource PrimaryButton}"
+                                    Command="{Binding RefreshCommand}" Content="↻ Yenile"
+                                    Padding="14,8" FontSize="12"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- DataGrid -->
+                    <Border Grid.Row="2" Margin="24,0,24,16" CornerRadius="14" Style="{StaticResource GlassPanel}">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <DataGrid ItemsSource="{Binding Payrolls}"
+                                      SelectedItem="{Binding SelectedPayroll, Mode=TwoWay}"
+                                      IsReadOnly="True" Margin="0">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="ID" Binding="{Binding PayrollId}" Width="60"/>
+                                    <DataGridTextColumn Header="PERSONEL" Binding="{Binding EmployeeName}" Width="*"/>
+                                    <DataGridTextColumn Header="DEPARTMAN" Binding="{Binding DepartmentName}" Width="160"/>
+                                    <DataGridTextColumn Header="ÖDEME DÖNEMİ" Binding="{Binding PayMonth}" Width="130"/>
+                                    <DataGridTextColumn Header="GÜN" Binding="{Binding WorkedDays}" Width="80"/>
+                                    <DataGridTextColumn Header="PRİM" Binding="{Binding BonusStr}" Width="110"/>
+                                    <DataGridTextColumn Header="NET ÖDENEN" Binding="{Binding NetPaidStr}" Width="130"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </ScrollViewer>
+                    </Border>
+
+                    <!-- Durum -->
+                    <Border Grid.Row="3" Margin="24,0,24,16" Padding="12,6" CornerRadius="8">
+                        <Border.Background><SolidColorBrush Color="#FFFFFF" Opacity="0.03"/></Border.Background>
+                        <TextBlock Text="{Binding StatusMessage}" Foreground="#8888AA" FontSize="11" VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+
+                <!-- ── İZİN YÖNETİMİ GÖRÜNÜMÜ ─────────────────────── -->
+                <Grid Grid.Row="1">
+                    <Grid.Style>
+                        <Style TargetType="Grid">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding CurrentView}" Value="İzin Yönetimi">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- İstatistik Kartları -->
+                    <UniformGrid Grid.Row="0" Columns="3" Margin="24,16,24,16">
+                        <Border Style="{StaticResource StatCard}" Margin="0,0,8,0">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                    <Border Width="36" Height="36" CornerRadius="10">
+                                        <Border.Background><SolidColorBrush Color="#FF5E7D" Opacity="0.2"/></Border.Background>
+                                        <TextBlock Text="⏳" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Bekleyen İzinler" Foreground="#8888AA" FontSize="12" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                </StackPanel>
+                                <TextBlock Text="{Binding PendingLeaves}" Style="{StaticResource StatValue}" FontSize="22" Foreground="#FF5E7D"/>
+                                <TextBlock Text="Onay bekliyor" Style="{StaticResource StatLabel}"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource StatCard}" Margin="4,0,4,0">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                    <Border Width="36" Height="36" CornerRadius="10">
+                                        <Border.Background><SolidColorBrush Color="#00D4AA" Opacity="0.2"/></Border.Background>
+                                        <TextBlock Text="✅" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Onaylanan İzinler" Foreground="#8888AA" FontSize="12" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                </StackPanel>
+                                <TextBlock Text="{Binding ApprovedLeaves}" Style="{StaticResource StatValue}" FontSize="22" Foreground="#00D4AA"/>
+                                <TextBlock Text="Bu dönem onaylı" Style="{StaticResource StatLabel}"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource StatCard}" Margin="8,0,0,0">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                    <Border Width="36" Height="36" CornerRadius="10">
+                                        <Border.Background><SolidColorBrush Color="#6C63FF" Opacity="0.2"/></Border.Background>
+                                        <TextBlock Text="📋" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Toplam İzin" Foreground="#8888AA" FontSize="12" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                </StackPanel>
+                                <TextBlock Text="{Binding Leaves.Count}" Style="{StaticResource StatValue}" FontSize="22"/>
+                                <TextBlock Text="Tüm izin kayıtları" Style="{StaticResource StatLabel}"/>
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+
+                    <!-- Araç Çubuğu -->
+                    <Border Grid.Row="1" Margin="24,0,24,12" CornerRadius="12" Padding="16,10">
+                        <Border.Background><SolidColorBrush Color="#FFFFFF" Opacity="0.04"/></Border.Background>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="İzin Talepleri" Foreground="#FFFFFF" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            <Button Grid.Column="1" Style="{StaticResource PrimaryButton}"
+                                    Command="{Binding ApproveLeaveCommand}" Content="✅ Onayla"
+                                    Margin="0,0,8,0" Padding="14,8" FontSize="12"/>
+                            <Button Grid.Column="2" Style="{StaticResource DangerButton}"
+                                    Command="{Binding RejectLeaveCommand}" Content="❌ Reddet"
+                                    Margin="0,0,8,0" Padding="14,8" FontSize="12"/>
+                            <Button Grid.Column="3" Style="{StaticResource PrimaryButton}"
+                                    Command="{Binding RefreshCommand}" Content="↻ Yenile"
+                                    Padding="14,8" FontSize="12"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- DataGrid -->
+                    <Border Grid.Row="2" Margin="24,0,24,16" CornerRadius="14" Style="{StaticResource GlassPanel}">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <DataGrid ItemsSource="{Binding Leaves}"
+                                      SelectedItem="{Binding SelectedLeave, Mode=TwoWay}"
+                                      IsReadOnly="True" Margin="0">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="ID" Binding="{Binding LeaveId}" Width="60"/>
+                                    <DataGridTextColumn Header="PERSONEL" Binding="{Binding EmployeeName}" Width="*"/>
+                                    <DataGridTextColumn Header="DEPARTMAN" Binding="{Binding DepartmentName}" Width="150"/>
+                                    <DataGridTextColumn Header="İZİN TÜRÜ" Binding="{Binding LeaveType}" Width="120"/>
+                                    <DataGridTextColumn Header="BAŞLANGIÇ" Binding="{Binding StartDateStr}" Width="110"/>
+                                    <DataGridTextColumn Header="BİTİŞ" Binding="{Binding EndDateStr}" Width="110"/>
+                                    <DataGridTextColumn Header="GÜN" Binding="{Binding DurationDays}" Width="70"/>
+                                    <DataGridTextColumn Header="DURUM" Binding="{Binding StatusDisplay}" Width="130"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </ScrollViewer>
+                    </Border>
+
+                    <!-- Durum -->
+                    <Border Grid.Row="3" Margin="24,0,24,16" Padding="12,6" CornerRadius="8">
+                        <Border.Background><SolidColorBrush Color="#FFFFFF" Opacity="0.03"/></Border.Background>
+                        <TextBlock Text="{Binding StatusMessage}" Foreground="#8888AA" FontSize="11" VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+
+                <!-- ── PERSONEL EKLE GÖRÜNÜMİ ───────────────────────────── -->
+                <Grid Grid.Row="1">
+                    <Grid.Style>
+                        <Style TargetType="Grid">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding CurrentView}" Value="PersonelEkle">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="24,16,24,24">
+
+                            <!-- Başlık -->
+                            <TextBlock Text="➕ Yeni Personel Ekle" FontSize="22" FontWeight="Bold"
+                                       Foreground="#F0F0FF" Margin="0,0,0,4"/>
+                            <TextBlock Text="Tüm alanları doldurarak sisteme yeni bir çalışan kaydedin"
+                                       FontSize="12" Foreground="#8888AA" Margin="0,0,0,20"/>
+
+                            <!-- SATIR 1: Ad / Soyad / E-posta / Telefon -->
+                            <Border Style="{StaticResource GlassPanel}" Padding="20" Margin="0,0,0,12">
+                                <StackPanel>
+                                    <TextBlock Text="👤 Kişisel Bilgiler" FontSize="14" FontWeight="SemiBold"
+                                               Foreground="#6C63FF" Margin="0,0,0,14"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                            <TextBlock Text="AD *" Style="{StaticResource SectionLabel}"/>
+                                            <TextBox Style="{StaticResource GlassTextBox}" Height="38"
+                                                     Text="{Binding NewFirstName, UpdateSourceTrigger=PropertyChanged}"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                            <TextBlock Text="SOYAD *" Style="{StaticResource SectionLabel}"/>
+                                            <TextBox Style="{StaticResource GlassTextBox}" Height="38"
+                                                     Text="{Binding NewLastName, UpdateSourceTrigger=PropertyChanged}"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                                            <TextBlock Text="E-POSTA" Style="{StaticResource SectionLabel}"/>
+                                            <TextBox Style="{StaticResource GlassTextBox}" Height="38"
+                                                     Text="{Binding NewEmail, UpdateSourceTrigger=PropertyChanged}"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="3">
+                                            <TextBlock Text="TELEFON" Style="{StaticResource SectionLabel}"/>
+                                            <TextBox Style="{StaticResource GlassTextBox}" Height="38"
+                                                     Text="{Binding NewPhone, UpdateSourceTrigger=PropertyChanged}"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- SATIR 2: Doğum Tarihi / İşe Giriş / Adres -->
+                            <Border Style="{StaticResource GlassPanel}" Padding="20" Margin="0,0,0,12">
+                                <StackPanel>
+                                    <TextBlock Text="📋 İletişim ve Tarih Bilgileri" FontSize="14" FontWeight="SemiBold"
+                                               Foreground="#00D4AA" Margin="0,0,0,14"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="2*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                            <TextBlock Text="DOĞUM TARİHİ" Style="{StaticResource SectionLabel}"/>
+                                            <DatePicker SelectedDate="{Binding FullDob}"
+                                                        Height="38" FontSize="13"
+                                                        Foreground="#E0E0FF" Background="Transparent"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                            <TextBlock Text="İŞE GİRİŞ TARİHİ" Style="{StaticResource SectionLabel}"/>
+                                            <DatePicker SelectedDate="{Binding FullHireDate}"
+                                                        Height="38" FontSize="13"
+                                                        Foreground="#E0E0FF" Background="Transparent"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="ADRES" Style="{StaticResource SectionLabel}"/>
+                                            <TextBox Style="{StaticResource GlassTextBox}" Height="38"
+                                                     Text="{Binding FullAddress, UpdateSourceTrigger=PropertyChanged}"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- SATIR 3: Maaş / Departman / Pozisyon / Vardiya / Amir -->
+                            <Border Style="{StaticResource GlassPanel}" Padding="20" Margin="0,0,0,12">
+                                <StackPanel>
+                                    <TextBlock Text="💼 İş Bilgileri" FontSize="14" FontWeight="SemiBold"
+                                               Foreground="#FF5E7D" Margin="0,0,0,14"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                            <TextBlock Text="MAAŞ (₺)" Style="{StaticResource SectionLabel}"/>
+                                            <TextBox Style="{StaticResource GlassTextBox}" Height="38"
+                                                     Text="{Binding NewSalary, UpdateSourceTrigger=PropertyChanged}"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                            <TextBlock Text="DEPARTMAN" Style="{StaticResource SectionLabel}"/>
+                                            <ComboBox Style="{StaticResource GlassComboBox}" Height="38"
+                                                      ItemsSource="{Binding Departments}"
+                                                      DisplayMemberPath="Name"
+                                                      SelectedValuePath="DepartmentId"
+                                                      SelectedValue="{Binding NewDepartmentId}"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                                            <TextBlock Text="POZİSYON" Style="{StaticResource SectionLabel}"/>
+                                            <ComboBox Style="{StaticResource GlassComboBox}" Height="38"
+                                                      ItemsSource="{Binding Positions}"
+                                                      DisplayMemberPath="Title"
+                                                      SelectedValuePath="PositionId"
+                                                      SelectedValue="{Binding NewPositionId}"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="3" Margin="0,0,10,0">
+                                            <TextBlock Text="VARDİYA" Style="{StaticResource SectionLabel}"/>
+                                            <ComboBox Style="{StaticResource GlassComboBox}" Height="38"
+                                                      ItemsSource="{Binding Shifts}"
+                                                      DisplayMemberPath="ShiftName"
+                                                      SelectedValuePath="ShiftId"
+                                                      SelectedValue="{Binding FullShiftId}"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="4">
+                                            <TextBlock Text="AMİR (EMP ID)" Style="{StaticResource SectionLabel}"/>
+                                            <TextBox Style="{StaticResource GlassTextBox}" Height="38"
+                                                     Text="{Binding FullSupervisorId, UpdateSourceTrigger=PropertyChanged}"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Kaydet Butonu + Durum Mesajı -->
+                            <Grid Margin="0,8,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Background="#1A1A2E" CornerRadius="10" Padding="16,10" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding FullAddFormStatus}" FontSize="13"
+                                               Foreground="#00D4AA" VerticalAlignment="Center"/>
+                                </Border>
+                                <Button Grid.Column="1" Command="{Binding AddEmployeeFullCommand}"
+                                        Margin="12,0,0,0" Height="46" Padding="32,0"
+                                        FontSize="14" FontWeight="SemiBold">
+                                    <Button.Style>
+                                        <Style TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+                                            <Setter Property="Background">
+                                                <Setter.Value>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                        <GradientStop Color="#6C63FF" Offset="0"/>
+                                                        <GradientStop Color="#00D4AA" Offset="1"/>
+                                                    </LinearGradientBrush>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </Button.Style>
+                                    ✅ Personeli Kaydet
+                                </Button>
+                            </Grid>
+
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+
+                <!-- ── RAPORLAR GÖRÜNÜMİ ───────────────────────────── -->
+                <Grid Grid.Row="1">
+                    <Grid.Style>
+                        <Style TargetType="Grid">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding CurrentView}" Value="Raporlar">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="24,16,24,16">
+
+                            <!-- Özet Başlık -->
+                            <TextBlock Text="📊 Sistem Raporları" FontSize="22" FontWeight="Bold"
+                                       Foreground="#F0F0FF" Margin="0,0,0,4"/>
+                            <TextBlock Text="Tüm modüllerin özet istatistiklerini görüntüleyin"
+                                       FontSize="12" Foreground="#8888AA" Margin="0,0,0,20"/>
+
+                            <!-- Özet Kartlar Satırı 1 -->
+                            <UniformGrid Columns="4" Margin="0,0,0,16">
+                                <Border Style="{StaticResource StatCard}" Margin="0,0,8,0">
+                                    <StackPanel>
+                                        <TextBlock Text="👥" FontSize="28" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{Binding TotalEmployees}" FontSize="32" FontWeight="Bold"
+                                                   Foreground="#6C63FF" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="Toplam Personel" Foreground="#8888AA" FontSize="12"
+                                                   HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource StatCard}" Margin="4,0,4,0">
+                                    <StackPanel>
+                                        <TextBlock Text="🏢" FontSize="28" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{Binding TotalDepartments}" FontSize="32" FontWeight="Bold"
+                                                   Foreground="#00D4AA" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="Departman" Foreground="#8888AA" FontSize="12"
+                                                   HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource StatCard}" Margin="4,0,4,0">
+                                    <StackPanel>
+                                        <TextBlock Text="⏳" FontSize="28" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{Binding PendingLeaves}" FontSize="32" FontWeight="Bold"
+                                                   Foreground="#FF5E7D" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="Bekleyen İzin" Foreground="#8888AA" FontSize="12"
+                                                   HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource StatCard}" Margin="8,0,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="💰" FontSize="28" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{Binding AvgSalary, StringFormat={}{0:N0} ₺}" FontSize="24" FontWeight="Bold"
+                                                   Foreground="#00D4AA" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="Ort. Maaş" Foreground="#8888AA" FontSize="12"
+                                                   HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                            </UniformGrid>
+
+                            <!-- Departman Dağılımı -->
+                            <Border Style="{StaticResource GlassPanel}" Margin="0,0,0,16" Padding="20">
+                                <StackPanel>
+                                    <TextBlock Text="🏢 Departman Bazlı Personel Dağılımı" FontSize="15" FontWeight="SemiBold"
+                                               Foreground="#F0F0FF" Margin="0,0,0,14"/>
+                                    <DataGrid ItemsSource="{Binding Departments}" IsReadOnly="True" MaxHeight="250">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="DEPARTMAN ADI" Binding="{Binding Name}" Width="*"/>
+                                            <DataGridTextColumn Header="LOKASYON" Binding="{Binding Location}" Width="200"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Bordro Özeti -->
+                            <Border Style="{StaticResource GlassPanel}" Margin="0,0,0,16" Padding="20">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel HorizontalAlignment="Center">
+                                        <TextBlock Text="💰 Toplam Bordro" FontSize="13" Foreground="#8888AA" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{Binding TotalPayroll, StringFormat={}{0:N0} ₺}"
+                                                   FontSize="26" FontWeight="Bold" Foreground="#6C63FF" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                                        <TextBlock Text="🎁 Toplam Prim" FontSize="13" Foreground="#8888AA" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{Binding TotalBonus, StringFormat={}{0:N0} ₺}"
+                                                   FontSize="26" FontWeight="Bold" Foreground="#00D4AA" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                                        <TextBlock Text="📊 Ortalama Maaş" FontSize="13" Foreground="#8888AA" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{Binding AvgSalary, StringFormat={}{0:N0} ₺}"
+                                                   FontSize="26" FontWeight="Bold" Foreground="#FF5E7D" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <!-- İzin Özeti -->
+                            <Border Style="{StaticResource GlassPanel}" Padding="20">
+                                <StackPanel>
+                                    <TextBlock Text="📋 İzin Durumu Özeti" FontSize="15" FontWeight="SemiBold"
+                                               Foreground="#F0F0FF" Margin="0,0,0,14"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border CornerRadius="10" Padding="16" Margin="0,0,8,0">
+                                            <Border.Background><SolidColorBrush Color="#FF5E7D" Opacity="0.1"/></Border.Background>
+                                            <StackPanel HorizontalAlignment="Center">
+                                                <TextBlock Text="⏳ Beklemede" Foreground="#FF5E7D" FontSize="12" HorizontalAlignment="Center"/>
+                                                <TextBlock Text="{Binding PendingLeaves}" FontSize="36" FontWeight="Bold"
+                                                           Foreground="#FF5E7D" HorizontalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Grid.Column="1" CornerRadius="10" Padding="16" Margin="4,0,4,0">
+                                            <Border.Background><SolidColorBrush Color="#00D4AA" Opacity="0.1"/></Border.Background>
+                                            <StackPanel HorizontalAlignment="Center">
+                                                <TextBlock Text="✅ Onaylanan" Foreground="#00D4AA" FontSize="12" HorizontalAlignment="Center"/>
+                                                <TextBlock Text="{Binding ApprovedLeaves}" FontSize="36" FontWeight="Bold"
+                                                           Foreground="#00D4AA" HorizontalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Grid.Column="2" CornerRadius="10" Padding="16" Margin="8,0,0,0">
+                                            <Border.Background><SolidColorBrush Color="#6C63FF" Opacity="0.1"/></Border.Background>
+                                            <StackPanel HorizontalAlignment="Center">
+                                                <TextBlock Text="📋 Toplam" Foreground="#6C63FF" FontSize="12" HorizontalAlignment="Center"/>
+                                                <TextBlock Text="{Binding Leaves.Count}" FontSize="36" FontWeight="Bold"
+                                                           Foreground="#6C63FF" HorizontalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- En Yüksek Maaşlı Çalışanlar -->
+                            <Border Style="{StaticResource GlassPanel}" Margin="0,16,0,16" Padding="20">
+                                <StackPanel>
+                                    <TextBlock Text="🏆 En Yüksek Maaşlı 5 Çalışan" FontSize="15" FontWeight="SemiBold"
+                                               Foreground="#F0F0FF" Margin="0,0,0,14"/>
+                                    <DataGrid ItemsSource="{Binding TopEarners}" IsReadOnly="True" MaxHeight="200">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="PERSONEL" Binding="{Binding FullName}" Width="*"/>
+                                            <DataGridTextColumn Header="DEPARTMAN" Binding="{Binding DepartmentName}" Width="*"/>
+                                            <DataGridTextColumn Header="POZİSYON" Binding="{Binding PositionTitle}" Width="*"/>
+                                            <DataGridTextColumn Header="MAAŞ" Binding="{Binding Salary, StringFormat={}{0:N0} ₺}" Width="130">
+                                                <DataGridTextColumn.ElementStyle>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="FontWeight" Value="Bold"/>
+                                                        <Setter Property="Foreground" Value="#00D4AA"/>
+                                                        <Setter Property="VerticalAlignment" Value="Center"/>
+                                                    </Style>
+                                                </DataGridTextColumn.ElementStyle>
+                                            </DataGridTextColumn>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Departman Bazlı Maaş Dağılımı -->
+                            <Border Style="{StaticResource GlassPanel}" Margin="0,0,0,16" Padding="20">
+                                <StackPanel>
+                                    <TextBlock Text="📈 Departman Bazlı Ortalama Maaş" FontSize="15" FontWeight="SemiBold"
+                                               Foreground="#F0F0FF" Margin="0,0,0,14"/>
+                                    <DataGrid ItemsSource="{Binding DeptSalaryStats}" IsReadOnly="True" MaxHeight="220">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="DEPARTMAN" Binding="{Binding DepartmentName}" Width="*"/>
+                                            <DataGridTextColumn Header="ÇALIŞAN SAYISI" Binding="{Binding EmployeeCount}" Width="120"/>
+                                            <DataGridTextColumn Header="TOPLAM MAAŞ" Binding="{Binding TotalSalary, StringFormat={}{0:N0} ₺}" Width="150"/>
+                                            <DataGridTextColumn Header="ORT. MAAŞ" Binding="{Binding AvgSalary, StringFormat={}{0:N0} ₺}" Width="130">
+                                                <DataGridTextColumn.ElementStyle>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="FontWeight" Value="Bold"/>
+                                                        <Setter Property="Foreground" Value="#6C63FF"/>
+                                                        <Setter Property="VerticalAlignment" Value="Center"/>
+                                                    </Style>
+                                                </DataGridTextColumn.ElementStyle>
+                                            </DataGridTextColumn>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </StackPanel>
+                            </Border>
+
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
